@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #e0f2fe; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.flashcard {
+    background-color: transparent;
+    width: 320px;
+    height: 450px;
+    perspective: 1000px; 
+}
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 15px;
+}
+
+.flashcard:hover .card-inner {
+    transform: rotateY(180deg);
+}
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; 
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+.card-front {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+.card-back {
+    background-color: #0284c7; 
+    color: #ffffff;
+    transform: rotateY(180deg); 
+}
+.badge {
+    font-weight: bold;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.badge.mentira {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+.badge.verdade {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+h2 {
+    font-size: 1.4rem;
+    line-height: 1.4;
+}
+
+.fato {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.instrucao {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+.image-placeholder {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+.footer {
+    width: 100%;
+    background-color: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+}
